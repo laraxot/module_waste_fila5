@@ -1,16 +1,17 @@
 {
     "name": "laraxot/module_waste_fila5",
-    "description": "Waste regulatory domain module for the Laraxot ecosystem: EWC/EER codes, operators and sites, plant authorizations, waste identification forms (FIR), chronological load/unload register.",
+    "description": "Modulo Waste per Laraxot: dominio normativo rifiuti con codici EER, operatori e siti, autorizzazioni impianti, FIR e registro cronologico.",
     "keywords": [
-        "laraxot",
-        "laravel",
-        "filament",
-        "module_waste",
-        "waste",
-        "rifiuti",
-        "eer",
+        "waste-management",
+        "eer-codes",
         "fir",
-        "rentri"
+        "regulatory",
+        "register",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
     ],
     "homepage": "https://github.com/laraxot/module_waste_fila5",
     "license": "MIT",

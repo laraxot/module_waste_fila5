@@ -1,8 +1,19 @@
 {
     "name": "Waste",
     "alias": "waste",
-    "description": "Dominio normativo dei rifiuti (D.Lgs. 152/2006, DM 59/2023 RENTRI): codici EER, soggetti e unità locali, autorizzazioni impianto, FIR, registro cronologico di carico e scarico",
-    "keywords": ["waste", "rifiuti", "eer", "fir", "rentri", "registro-carico-scarico"],
+    "description": "Modulo Waste per Laraxot: dominio normativo rifiuti con codici EER, operatori e siti, autorizzazioni impianti, FIR e registro cronologico.",
+    "keywords": [
+        "waste-management",
+        "eer-codes",
+        "fir",
+        "regulatory",
+        "register",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "active": 1,
     "order": 20,
@@ -12,7 +23,10 @@
     ],
     "aliases": {},
     "files": [],
-    "requires": ["Xot", "Geo"],
+    "requires": [
+        "Xot",
+        "Geo"
+    ],
     "minimumCoreVersion": "10.0",
     "phpVersion": "^8.3"
 }
