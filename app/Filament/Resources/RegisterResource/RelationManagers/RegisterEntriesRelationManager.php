@@ -13,6 +13,7 @@ use Modules\Waste\Filament\Actions\RectifyEntryAction;
 use Modules\Waste\Filament\Resources\RegisterEntryResource;
 use Modules\Waste\Models\RegisterEntry;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Scritture del registro in sola lettura: si annotano con le Actions di dominio, si correggono con la rettifica.
@@ -43,7 +44,7 @@ class RegisterEntriesRelationManager extends XotBaseRelationManager
             'cause' => TextColumn::make('cause')->badge(),
             'operation_at' => TextColumn::make('operation_at')->dateTime()->sortable(),
             'ewc_code' => TextColumn::make('ewcCode.display_code'),
-            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(decimalPlaces: 3),
+            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
             'operation' => TextColumn::make('operation')->badge(),
             'transmitted_at' => TextColumn::make('transmitted_at')->dateTime()->toggleable(),
         ];

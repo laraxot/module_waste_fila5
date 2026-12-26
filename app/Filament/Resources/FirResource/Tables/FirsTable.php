@@ -19,6 +19,7 @@ use Modules\Waste\Enums\FirStatusEnum;
 use Modules\Waste\Filament\Resources\FirResource;
 use Modules\Waste\Models\Fir;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Nessuna creazione in modale né cancellazione: un FIR si crea dalla pagina dedicata (CreateFirAction)
@@ -39,11 +40,11 @@ class FirsTable extends XotBaseResourceTable
             'recipient' => TextColumn::make('recipient.business_name')->searchable()->toggleable(),
             'ewc_code' => TextColumn::make('ewcCode.display_code')->searchable(['code']),
             'operation' => TextColumn::make('operation')->badge(),
-            'quantity' => TextColumn::make('quantity')->numeric(decimalPlaces: 3),
+            'quantity' => TextColumn::make('quantity')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
             'quantity_unit' => TextColumn::make('quantity_unit'),
             'transport_started_at' => TextColumn::make('transport_started_at')->dateTime()->sortable()->toggleable(),
             'arrived_at' => TextColumn::make('arrived_at')->dateTime()->sortable()->toggleable(),
-            'accepted_quantity_kg' => TextColumn::make('accepted_quantity_kg')->numeric(decimalPlaces: 3)->toggleable(isToggledHiddenByDefault: true),
+            'accepted_quantity_kg' => TextColumn::make('accepted_quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->toggleable(isToggledHiddenByDefault: true),
         ];
     }
 

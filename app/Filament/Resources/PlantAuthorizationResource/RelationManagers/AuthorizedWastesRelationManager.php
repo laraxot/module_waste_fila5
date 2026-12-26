@@ -18,6 +18,7 @@ use Filament\Tables\Columns\TextColumn;
 use Modules\Waste\Enums\WasteOperationEnum;
 use Modules\Waste\Models\EwcCode;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Codici EER autorizzati dal titolo, con operazioni R/D e limiti (kg).
@@ -58,8 +59,8 @@ class AuthorizedWastesRelationManager extends XotBaseRelationManager
             'ewc_code' => TextColumn::make('ewcCode.display_code')->searchable(['code']),
             'ewc_description' => TextColumn::make('ewcCode.description')->limit(60)->wrap(),
             'operations' => TextColumn::make('operations')->badge(),
-            'max_storage_kg' => TextColumn::make('max_storage_kg')->numeric(decimalPlaces: 3)->suffix(' kg'),
-            'max_annual_kg' => TextColumn::make('max_annual_kg')->numeric(decimalPlaces: 3)->suffix(' kg'),
+            'max_storage_kg' => TextColumn::make('max_storage_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+            'max_annual_kg' => TextColumn::make('max_annual_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
         ];
     }
 

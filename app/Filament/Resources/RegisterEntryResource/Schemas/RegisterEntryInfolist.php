@@ -9,6 +9,7 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Modules\Waste\Models\RegisterEntry;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class RegisterEntryInfolist extends XotBaseResourceInfolist
 {
@@ -35,7 +36,7 @@ class RegisterEntryInfolist extends XotBaseResourceInfolist
                     'ewc_description' => TextEntry::make('ewcCode.description'),
                     'physical_state' => TextEntry::make('physical_state')->badge(),
                     'hazard_properties' => TextEntry::make('hazard_properties')->badge(),
-                    'quantity_kg' => TextEntry::make('quantity_kg')->numeric(decimalPlaces: 3),
+                    'quantity_kg' => TextEntry::make('quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS),
                     'operation' => TextEntry::make('operation')->badge(),
                 ])
                 ->columns(3),

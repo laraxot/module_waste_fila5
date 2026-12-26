@@ -18,6 +18,7 @@ use Modules\Waste\Enums\RegisterEntryTypeEnum;
 use Modules\Waste\Filament\Actions\RectifyEntryAction;
 use Modules\Waste\Models\RegisterEntry;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Registro in sola lettura: niente creazione in modale, modifica o cancellazione.
@@ -37,7 +38,7 @@ class RegisterEntriesTable extends XotBaseResourceTable
             'cause' => TextColumn::make('cause')->badge(),
             'operation_at' => TextColumn::make('operation_at')->dateTime()->sortable(),
             'ewc_code' => TextColumn::make('ewcCode.display_code')->searchable(['code']),
-            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(decimalPlaces: 3)->sortable(),
+            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->sortable(),
             'physical_state' => TextColumn::make('physical_state')->toggleable(isToggledHiddenByDefault: true),
             'hazard_properties' => TextColumn::make('hazard_properties')->badge()->toggleable(),
             'operation' => TextColumn::make('operation')->badge(),
