@@ -39,7 +39,7 @@ class RectifyEntryAction extends XotBaseAction
                 'ewc_code_id' => $record->ewc_code_id,
                 'quantity_kg' => $record->quantity_kg,
                 'physical_state' => $record->physical_state->value,
-                'hazard_properties' => $record->hazard_properties->map(static fn (\BackedEnum $hp): string => (string) $hp->value)->all(),
+                'hazard_properties' => $record->hazard_properties->map(static fn (\BackedEnum $hazardProperty): string => (string) $hazardProperty->value)->all(),
                 'operation' => $record->operation?->value,
                 'operation_at' => $record->operation_at->format('Y-m-d H:i:s'),
                 'fir_id' => $record->fir_id,

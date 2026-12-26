@@ -116,9 +116,9 @@ class FirForm extends XotBaseResourceForm
                 static function (Builder $query) use ($roles): Builder {
                     return $query
                         ->where('is_active', true)
-                        ->where(static function (Builder $q) use ($roles): void {
+                        ->where(static function (Builder $rolesQuery) use ($roles): void {
                             foreach ($roles as $role) {
-                                $q->orWhereJsonContains('roles', $role->value);
+                                $rolesQuery->orWhereJsonContains('roles', $role->value);
                             }
                         });
                 },

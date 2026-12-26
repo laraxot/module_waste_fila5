@@ -122,8 +122,8 @@ class PlantAuthorization extends BaseModel implements HasMedia
         return $query
             ->where('is_active', true)
             ->whereDate('issued_at', '<=', $day)
-            ->where(static function (Builder $q) use ($day): void {
-                $q->whereNull('expires_at')->orWhereDate('expires_at', '>=', $day);
+            ->where(static function (Builder $expiryQuery) use ($day): void {
+                $expiryQuery->whereNull('expires_at')->orWhereDate('expires_at', '>=', $day);
             });
     }
 

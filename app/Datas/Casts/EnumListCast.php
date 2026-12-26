@@ -27,6 +27,7 @@ final readonly class EnumListCast implements Cast
      * @param  CreationContext<Data>  $context
      * @return list<\BackedEnum>|Uncastable
      */
+    #[\Override]
     public function cast(DataProperty $property, mixed $value, array $properties, CreationContext $context): array|Uncastable
     {
         if (! is_iterable($value)) {

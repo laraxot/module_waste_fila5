@@ -28,7 +28,7 @@ class EwcCodesTable extends XotBaseResourceTable
     {
         return [
             'code' => TextColumn::make('code')
-                ->formatStateUsing(static fn (string $state, EwcCode $record): string => $record->display_code)
+                ->formatStateUsing(static fn (EwcCode $record): string => $record->display_code)
                 ->searchable()
                 ->sortable(),
             'description' => TextColumn::make('description')->searchable()->limit(80)->wrap(),

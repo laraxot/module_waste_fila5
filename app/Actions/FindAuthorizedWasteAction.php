@@ -26,9 +26,9 @@ class FindAuthorizedWasteAction
 {
     use QueueableAction;
 
-    public function execute(OperatorSite $plant, EwcCode $ewc, WasteOperationEnum $operation, ?CarbonInterface $on = null): ?AuthorizedWaste
+    public function execute(OperatorSite $plant, EwcCode $ewc, WasteOperationEnum $operation, ?CarbonInterface $date = null): ?AuthorizedWaste
     {
-        $day = $on ?? CarbonImmutable::today();
+        $day = $date ?? CarbonImmutable::today();
         $authorizations = (new PlantAuthorization)->getTable();
         $authorizedWastes = (new AuthorizedWaste)->getTable();
 

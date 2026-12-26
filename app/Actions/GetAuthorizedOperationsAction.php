@@ -26,9 +26,9 @@ class GetAuthorizedOperationsAction
     /**
      * @return list<WasteOperationEnum>
      */
-    public function execute(OperatorSite $plant, EwcCode $ewc, ?CarbonInterface $on = null): array
+    public function execute(OperatorSite $plant, EwcCode $ewc, ?CarbonInterface $date = null): array
     {
-        $day = $on ?? CarbonImmutable::today();
+        $day = $date ?? CarbonImmutable::today();
 
         $granted = AuthorizedWaste::query()
             ->where('ewc_code_id', $ewc->id)

@@ -44,7 +44,7 @@ class RegisterEntriesTable extends XotBaseResourceTable
             'fir' => TextColumn::make('fir.number')->searchable()->toggleable(),
             'counterpart' => TextColumn::make('counterpart.business_name')->searchable()->toggleable(),
             'rectified_entry' => TextColumn::make('rectifiedEntry.number')
-                ->formatStateUsing(static fn (mixed $state, RegisterEntry $record): string => $record->rectifiedEntry?->displayNumber() ?? '')
+                ->formatStateUsing(static fn (RegisterEntry $record): string => $record->rectifiedEntry?->displayNumber() ?? '')
                 ->toggleable(),
             'transmitted_at' => TextColumn::make('transmitted_at')->dateTime()->sortable()->toggleable(),
         ];
