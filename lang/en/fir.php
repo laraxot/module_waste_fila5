@@ -92,4 +92,11 @@ return [
             'success' => 'Waste form updated',
         ],
     ],
+    // Stato vuoto dell'elenco (HasXotTable::getTableEmptyStateHeading/Description, chiave <modulo>::<tabella>.table).
+    'table' => [
+        'empty_state' => [
+            'heading' => 'No waste forms recorded',
+            'description' => 'Every waste transport travels with a form (FIR): record it here before accepting an incoming load or shipping one.',
+        ],
+    ],
 ];

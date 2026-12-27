@@ -92,4 +92,11 @@ return [
             'success' => 'Formulario aggiornato',
         ],
     ],
+    // Stato vuoto dell'elenco (HasXotTable::getTableEmptyStateHeading/Description, chiave <modulo>::<tabella>.table).
+    'table' => [
+        'empty_state' => [
+            'heading' => 'Nessun formulario registrato',
+            'description' => 'Ogni trasporto di rifiuti viaggia con un formulario: registralo qui prima di accettare il carico in arrivo o di spedirlo.',
+        ],
+    ],
 ];
