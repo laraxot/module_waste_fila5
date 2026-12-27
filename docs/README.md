@@ -137,6 +137,8 @@ tradotto da `lang/{it,en}/exceptions.php`).
 in sola lettura), `RegisterEntryResource` (lista + dettaglio, nessuna modifica, azione "Rettifica", export XLS).
 Etichette solo da `lang/`.
 
+- **Ricerca globale (`mod+k`):** formulari per numero, targa dell'automezzo o del rimorchio; scritture per numero o numero del FIR (titolo «Scrittura n. 12/2026»); soggetti per ragione sociale, codice fiscale, partita IVA, iscrizione RENTRI; unità locali per denominazione, numero RENTRI o soggetto. Dettagli brevi e tradotti (`fields.*.label`), relazioni caricate in anticipo. Test: `tests/Feature/WasteGlobalSearchTest.php`; regole comuni in [Xot](../../Xot/docs/wiki/filament-panel-features.md#ricerca-globale).
+
 ## Punti di estensione (`config/config.php` → `config('waste.*')`)
 
 - `register.transaction_attempts`: tentativi su deadlock / collisione di numerazione.

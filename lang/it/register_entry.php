@@ -70,6 +70,8 @@ return [
         'references' => ['label' => 'Riferimenti', 'heading' => 'Riferimenti'],
         'transmission' => ['label' => 'Trasmissione RENTRI', 'heading' => 'Trasmissione RENTRI'],
     ],
+    // Ricerca globale: una scrittura si cita con numero e anno.
+    'global_search' => ['title' => 'Scrittura n. :number/:year'],
     'actions' => [
         'view' => ['label' => 'Dettaglio'],
         'rectify' => [

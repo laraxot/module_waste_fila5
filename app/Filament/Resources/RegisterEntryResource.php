@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\Waste\Filament\Resources;
 
 use Filament\Resources\RelationManagers\RelationManager;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Modules\Waste\Filament\Resources\RegisterEntryResource\Pages\ListRegisterEntries;
 use Modules\Waste\Filament\Resources\RegisterEntryResource\Pages\ViewRegisterEntry;
 use Modules\Waste\Models\RegisterEntry;
@@ -17,6 +19,56 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 class RegisterEntryResource extends XotBaseResource
 {
     protected static ?string $model = RegisterEntry::class;
+
+    /**
+     * Ricerca globale per numero progressivo della scrittura o numero del formulario collegato.
+     *
+     * @return list<string>
+     */
+    #[\Override]
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['number', 'fir.number'];
+    }
+
+    /**
+     * Una scrittura si cita con numero e anno: la numerazione riparte ogni anno.
+     */
+    #[\Override]
+    public static function getGlobalSearchResultTitle(Model $record): string
+    {
+        if (! $record instanceof RegisterEntry) {
+            return static::getModelLabel();
+        }
+
+        return static::trans('global_search.title', params: ['number' => $record->number, 'year' => $record->year]);
+    }
+
+    /**
+     * @return Builder<Model>
+     */
+    #[\Override]
+    public static function getGlobalSearchEloquentQuery(): Builder
+    {
+        return parent::getGlobalSearchEloquentQuery()->with(['register', 'ewcCode']);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    #[\Override]
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        if (! $record instanceof RegisterEntry) {
+            return [];
+        }
+
+        return static::globalSearchDetails([
+            'register.name' => $record->register->name,
+            'type' => $record->type,
+            'ewcCode.display_code' => $record->ewcCode->display_code,
+        ]);
+    }
 
     /**
      * @return array<string, class-string<RelationManager>>

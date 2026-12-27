@@ -70,6 +70,8 @@ return [
         'references' => ['label' => 'References', 'heading' => 'References'],
         'transmission' => ['label' => 'RENTRI transmission', 'heading' => 'RENTRI transmission'],
     ],
+    // Global search: an entry is cited by number and year.
+    'global_search' => ['title' => 'Entry no. :number/:year'],
     'actions' => [
         'view' => ['label' => 'View'],
         'rectify' => [
