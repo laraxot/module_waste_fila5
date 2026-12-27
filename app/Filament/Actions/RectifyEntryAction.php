@@ -18,6 +18,9 @@ use Modules\Xot\Filament\Actions\XotBaseAction;
  * Bottone "rettifica" di una scrittura del registro (tabella, relation manager, pagina di dettaglio).
  * Precompila i dati della scrittura, chiede la motivazione e chiama RectifyRegisterEntryAction;
  * a rettifica avvenuta apre la nuova scrittura.
+ *
+ * Nelle tabelle sta nel menu "⋮" della riga: la rettifica resta nel registro per sempre, si sceglie dal menu e il
+ * modale dice che la scrittura originale non cambia (`actions.rectify.modal_*` di register_entry.php).
  */
 class RectifyEntryAction extends XotBaseAction
 {
@@ -33,7 +36,10 @@ class RectifyEntryAction extends XotBaseAction
         $this
             ->icon('heroicon-o-pencil-square')
             ->color('warning')
+            ->inRecordActionsMenu()
             ->authorize('rectify')
+            ->modalHeading(static fn (): string => RegisterEntryResource::trans('actions.rectify.modal_heading'))
+            ->modalDescription(static fn (): string => RegisterEntryResource::trans('actions.rectify.modal_description'))
             ->fillForm(static fn (RegisterEntry $record): array => [
                 'cause' => $record->cause->value,
                 'ewc_code_id' => $record->ewc_code_id,

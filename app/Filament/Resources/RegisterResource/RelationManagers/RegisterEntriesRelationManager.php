@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Waste\Filament\Resources\RegisterResource\RelationManagers;
 
 use Filament\Actions\Action;
+use Filament\Actions\ViewAction;
 use Filament\Actions\BulkAction;
 use Filament\Schemas\Components\Component;
 use Filament\Tables\Columns\Column;
@@ -66,8 +67,8 @@ class RegisterEntriesRelationManager extends XotBaseRelationManager
     public function getTableActions(): array
     {
         return [
-            'view' => Action::make('view')
-                ->icon('heroicon-o-eye')
+            // ViewAction (non Action::make): il vocabolario delle tabelle XotBase la riconosce come icona primaria.
+            'view' => ViewAction::make()
                 ->url(static fn (RegisterEntry $record): string => RegisterEntryResource::getUrl('view', ['record' => $record])),
             'rectify' => RectifyEntryAction::make('rectify'),
         ];
